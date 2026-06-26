@@ -1,0 +1,6 @@
+[submodule "vendors/architecture-copilot"]
+	path = vendors/architecture-copilot
+	url = https://github.com/study8677/architecture-copilot
+[submodule "vendors/awesome-architecture"]
+	path = vendors/awesome-architecture
+	url = https://github.com/study8677/awesome-architecture
