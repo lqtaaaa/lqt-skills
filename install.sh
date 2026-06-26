@@ -29,6 +29,32 @@ for skill_dir in "$SCRIPT_DIR"/skills/*/; do
     fi
 done
 
+# ============ Claude Code Hooks ============
+echo ""
+echo "🪝 配置 Claude Code Hooks..."
+
+CLAUDE_HOOKS_DIR="$HOME/.claude/hooks/lqt"
+mkdir -p "$CLAUDE_HOOKS_DIR"
+
+# 复制 Hook 脚本
+for hook_file in "$SCRIPT_DIR"/hooks/lqt/*.js; do
+    if [ -f "$hook_file" ]; then
+        hook_name=$(basename "$hook_file")
+        target="$CLAUDE_HOOKS_DIR/$hook_name"
+        cp "$hook_file" "$target"
+        echo "   ✅ $hook_name -> $target"
+    fi
+done
+
+# 提示用户手动添加 Hook 配置
+echo ""
+echo "   ⚠️  请手动在 ~/.claude/settings.json 的 hooks.UserPromptSubmit 中添加："
+echo '   {'
+echo '     "type": "command",'
+echo '     "command": "node $HOME/.claude/hooks/lqt/arch-router.js",'
+echo '     "timeout": 5000'
+echo '   }'
+
 # ============ 提示其他平台 ============
 echo ""
 echo "📋 其他平台配置提示："

@@ -11,6 +11,9 @@ lqt-skills/
 │   └── arch/               # 架构相关 skill
 │       ├── SKILL.md        # architecture-copilot
 │       └── templates/      # 26 个架构模板
+├── hooks/                  # Claude Code Hook 脚本
+│   └── lqt/
+│       └── arch-router.js  # 架构关键词路由 Hook
 ├── vendors/                # 外部依赖（git submodule）
 │   ├── architecture-copilot/
 │   └── awesome-architecture/
@@ -52,6 +55,33 @@ cd ~/workspace/lqt-skills
 |-------|------|------|
 | `arch:copilot` | [architecture-copilot](https://github.com/study8677/architecture-copilot) | 架构设计引导教练 |
 | `arch:templates` | [awesome-architecture](https://github.com/study8677/awesome-architecture) | 26 个系统架构模板 |
+
+## 🪝 Claude Code Hook
+
+| Hook | 触发时机 | 功能 |
+|------|---------|------|
+| `arch-router.js` | UserPromptSubmit | 检测架构关键词，自动注入 arch:copilot 上下文 |
+
+**触发词**：系统设计、system design、架构设计、新项目、新服务、从零开始、"我想做一个..."
+
+**安装后需手动配置** `~/.claude/settings.json`：
+
+```json
+"hooks": {
+  "UserPromptSubmit": [
+    {
+      "hooks": [
+        ...
+        {
+          "type": "command",
+          "command": "node $HOME/.claude/hooks/lqt/arch-router.js",
+          "timeout": 5000
+        }
+      ]
+    }
+  ]
+}
+```
 
 ## 🔧 添加新 Skill
 
